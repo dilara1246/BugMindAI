@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BugMind AI</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+</head>
+
+<body>
+
+    <main class="container">
+
+        <section class="hero">
+            <p class="badge">AI-Powered QA Assistant</p>
+
+            <h1>BugMind AI</h1>
+
+            <p class="subtitle">
+                Kısa bir hata açıklaması yaz, sistem senin için
+                düzenli bir bug raporu oluştursun.
+            </p>
+        </section>
+
+        <section class="form-card">
+
+            <form method="POST">
+
+                <label for="bug_description">
+                    Hata açıklaması
+                </label>
+
+                <textarea
+                    id="bug_description"
+                    name="bug_description"
+                    placeholder="Örnek: Giriş butonuna tıklayınca sayfa donuyor."
+                    required
+                ></textarea>
+
+                <button type="submit">
+                    Bug Raporu Oluştur
+                </button>
+
+            </form>
+
+        </section>
+        {% if error %}
+    <div class="error-message">
+        {{ error }}
+    </div>
+{% endif %}
+
+        {% if report %}
+
+        <section class="report-card">
+
+            <div class="report-header">
+                <div>
+                    <p class="small-title">BUG REPORT</p>
+                    <h2>{{ report.title }}</h2>
+                </div>
+
+                <div class="labels">
+                    <span class="severity">
+                        Severity: {{ report.severity }}
+                    </span>
+
+                    <span class="priority">
+                        Priority: {{ report.priority }}
+                    </span>
+                </div>
+            </div>
+
+            <div class="report-section">
+                <h3>Hata Açıklaması</h3>
+                <p>{{ report.description }}</p>
+            </div>
+
+            <div class="report-section">
+                <h3>Tekrar Oluşturma Adımları</h3>
+
+                <ol>
+                    {% for step in report.steps %}
+                        <li>{{ step }}</li>
+                    {% endfor %}
+                </ol>
+            </div>
+
+            <div class="report-grid">
+
+                <div class="report-section">
+                    <h3>Beklenen Sonuç</h3>
+                    <p>{{ report.expected_result }}</p>
+                </div>
+
+                <div class="report-section">
+                    <h3>Gerçekleşen Sonuç</h3>
+                    <p>{{ report.actual_result }}</p>
+                </div>
+
+                <div class="report-section">
+                    <h3>Olası Root Cause</h3>
+                    <p>{{ report.root_cause }}</p>
+                </div>
+
+                <div class="report-section">
+                    <h3>Çözüm Önerisi</h3>
+                    <p>{{ report.solution }}</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        {% endif %}
+
+    </main>
+
+</body>
+</html>
