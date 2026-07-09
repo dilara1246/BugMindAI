@@ -31,3 +31,4 @@ The application converts a short bug description into a structured software bug 
 
 ```bash
 git clone YOUR_REPOSITORY_URL
+![BugMind AI Demo](screenshots/bugmind-demo.png)
